@@ -39,7 +39,7 @@
       "name": "基建与规范定标",
       "weeks": "W1-W2",
       "status": "in_progress",
-      "progress": 20
+      "progress": 30
     },
     {
       "id": "Phase 1",
@@ -83,7 +83,7 @@
       "title": "搭建 Git 仓库、本地 SVN、三区资产架构与可视化派发看板",
       "phase": "Phase 0",
       "module": "Infra / VCS / Board",
-      "status": "user_acceptance",
+      "status": "done",
       "priority": "P0",
       "engine": "Codex CLI + Antigravity",
       "sessionId": "codex:01a27a1f-7853-7462-8732-18575051e6ac | agy:5800eb1f-38e1-4a40-95b1-90464a0f0aa3",
@@ -115,7 +115,7 @@
       "title": "《死亡搁浅》风格四区视觉定标与 Moodboard",
       "phase": "Phase 0",
       "module": "Concept / Art",
-      "status": "ready",
+      "status": "dispatched",
       "priority": "P0",
       "engine": "Antigravity + Banana3/GPT",
       "sessionId": "",
@@ -147,7 +147,7 @@
       "title": "编写 UE 5.8 与 Blender 工程规范及 MPC_GlobalWorldState 接口契约",
       "phase": "Phase 0",
       "module": "Architecture / Shader",
-      "status": "ready",
+      "status": "dispatched",
       "priority": "P0",
       "engine": "Codex CLI",
       "sessionId": "",
