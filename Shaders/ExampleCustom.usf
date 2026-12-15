@@ -1,0 +1,13 @@
+// Example project shader include for Material Custom nodes.
+//
+// Usage in a Material Custom node:
+//   Include File Paths: /Project/ExampleCustom.usf
+//   Code:
+//     return TAExampleTint(InColor, InTint);
+
+#pragma once
+
+float3 TAExampleTint(float3 BaseColor, float3 TintColor)
+{
+	return BaseColor * TintColor;
+}

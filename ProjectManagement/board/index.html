@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DS_AITA_Lab — Technical Art &amp; AI Workflow Command Center</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Command Bar -->
+    <header class="top-header">
+      <div class="header-left">
+        <div class="brand-mark" aria-hidden="true">
+          <span>DS</span>
+        </div>
+        <div class="brand-meta">
+          <div class="brand-title-row">
+            <h1 id="projectTitle">DS_AITA_Lab — UE 5.8 TA &amp; AI 工业化工作流</h1>
+            <span id="currentPhasePill" class="pill pill-phase">Phase 0</span>
+            <span id="serverStatusDot" class="status-badge online" title="本地离线看板服务在线">
+              <span class="dot"></span>
+              <span id="serverStatusText">Local Offline</span>
+            </span>
+          </div>
+          <div class="vcs-chips">
+            <button type="button" class="copy-chip" id="gitChip" data-copy="" title="点击复制 Git 仓库地址">
+              <span class="chip-tag chip-git">GIT</span>
+              <span class="chip-value" id="gitRemoteText">Loading...</span>
+              <span class="chip-copy-hint">复制</span>
+            </button>
+            <button type="button" class="copy-chip" id="svnChip" data-copy="" title="点击复制本地 SVN 仓库地址">
+              <span class="chip-tag chip-svn">SVN</span>
+              <span class="chip-value" id="svnRepoText">Loading...</span>
+              <span class="chip-copy-hint">复制</span>
+            </button>
+            <span class="updated-meta" id="boardUpdatedAt">Updated: --</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost" id="btnRefreshAll" title="刷新看板、评估矩阵与三区资产统计">
+          <span class="icon-spin" id="refreshIcon">↻</span>
+          <span>刷新数据</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Telemetry Strip -->
+    <section class="kpi-strip" aria-label="关键进度指标">
+      <div class="kpi-card">
+        <div class="kpi-label">总任务数 Total Tasks</div>
+        <div class="kpi-value" id="kpiTotal">0</div>
+        <div class="kpi-sub" id="kpiPhaseBreakdown">覆盖 Phase 0 – 5</div>
+      </div>
+      <div class="kpi-card kpi-accent-cyan">
+        <div class="kpi-label">执行中 Dispatched</div>
+        <div class="kpi-value" id="kpiDispatched">0</div>
+        <div class="kpi-sub" id="kpiReadySub">Ready 待派发: 0</div>
+      </div>
+      <div class="kpi-card kpi-accent-amber">
+        <div class="kpi-label">待审查 / 待验收 Review &amp; QA</div>
+        <div class="kpi-value" id="kpiWaiting">0</div>
+        <div class="kpi-sub" id="kpiWaitingSub">PM 初审: 0 · 导演验收: 0</div>
+      </div>
+      <div class="kpi-card kpi-accent-emerald">
+        <div class="kpi-label">已完成 Done</div>
+        <div class="kpi-value" id="kpiDone">0</div>
+        <div class="kpi-sub" id="kpiQaSub">QA 门禁通过: 0 / 0</div>
+      </div>
+      <div class="kpi-card kpi-progress-card">
+        <div class="kpi-label-row">
+          <span class="kpi-label">整体完成度 Overall Progress</span>
+          <span class="kpi-percent" id="kpiProgressPct">0%</span>
+        </div>
+        <div class="progress-track progress-track-lg">
+          <div class="progress-fill" id="kpiProgressBar" style="width: 0%"></div>
+        </div>
+        <div class="kpi-sub" id="kpiProgressHint">基于任务归档与 QA 检查项加权计算</div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-nav" role="tablist" aria-label="主功能视图">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="kanban">
+        <span class="tab-badge">01</span>
+        <span>看板视图</span>
+        <span class="tab-en">Kanban Board</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="roadmap">
+        <span class="tab-badge">02</span>
+        <span>路线图</span>
+        <span class="tab-en">20-Week Roadmap</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="eval">
+        <span class="tab-badge">03</span>
+        <span>AI 工业化评估矩阵</span>
+        <span class="tab-en">AI Eval Matrix</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="assets">
+        <span class="tab-badge">04</span>
+        <span>三区资产监控</span>
+        <span class="tab-en">Three-Zone Assets</span>
+      </button>
+    </nav>
+
+    <!-- Main Workspace Views -->
+    <main class="main-content">
+      <!-- TAB 1: KANBAN BOARD -->
+      <section id="tab-kanban" class="tab-panel active" role="tabpanel">
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label for="filterPhase">阶段 Phase</label>
+            <select id="filterPhase" class="control-select">
+              <option value="all">全部阶段 (All Phases)</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterEngine">执行引擎 Engine</label>
+            <select id="filterEngine" class="control-select">
+              <option value="all">全部引擎 (All Engines)</option>
+              <option value="Codex CLI">Codex CLI</option>
+              <option value="Antigravity">Antigravity</option>
+              <option value="Banana3/GPT">Banana3/GPT</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterPriority">优先级</label>
+            <select id="filterPriority" class="control-select">
+              <option value="all">全部</option>
+              <option value="P0">P0 核心阻塞</option>
+              <option value="P1">P1 重要里程碑</option>
+              <option value="P2">P2 增强项</option>
+            </select>
+          </div>
+          <div class="filter-group filter-search">
+            <label for="filterSearch">检索任务</label>
+            <input type="search" id="filterSearch" class="control-input" placeholder="搜索 ID、标题、模块或摘要..." />
+          </div>
+          <div class="filter-actions">
+            <span class="filter-count" id="filteredCountText">显示 0 / 0</span>
+            <button type="button" class="btn btn-subtle" id="btnResetFilters">重置筛选</button>
+          </div>
+        </div>
+
+        <div class="kanban-board" id="kanbanBoard" aria-label="六列任务看板">
+          <!-- Columns rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- TAB 2: 20-WEEK ROADMAP -->
+      <section id="tab-roadmap" class="tab-panel" role="tabpanel">
+        <div class="section-header">
+          <div>
+            <h2>20 周项目路线图 (Phase 0 – Phase 5)</h2>
+            <p class="section-desc">从双仓基建、四区地形白盒、AI 生态管线、四季天象交互到多风格角色融合与作品集交付。</p>
+          </div>
+          <div class="roadmap-legend">
+            <span class="legend-item"><i class="dot dot-progress"></i>进行中</span>
+            <span class="legend-item"><i class="dot dot-done"></i>已完成</span>
+            <span class="legend-item"><i class="dot dot-pending"></i>待启动</span>
+          </div>
+        </div>
+        <div class="roadmap-grid" id="roadmapGrid">
+          <!-- Phase cards rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- TAB 3: AI INDUSTRIAL EVAL MATRIX -->
+      <section id="tab-eval" class="tab-panel" role="tabpanel">
+        <div class="section-header">
+          <div>
+            <h2>AI 工业化评估矩阵 (AI Workflow Evaluation Matrix)</h2>
+            <p class="section-desc">实时记录各 TA 环节的 AI 辅助质量评分（1–5）、提效倍率、人工介入点与工业化评级，修改后直接回写 <code>ai_eval_matrix.json</code>。</p>
+          </div>
+          <div class="section-actions">
+            <span id="evalDirtyBadge" class="dirty-badge hidden">有未保存修改</span>
+            <button type="button" class="btn btn-subtle" id="btnAddEvalRow">+ 新增评估项</button>
+            <button type="button" class="btn btn-primary" id="btnSaveEval">保存评估矩阵</button>
+          </div>
+        </div>
+
+        <div class="eval-summary-strip" id="evalSummaryStrip">
+          <!-- Summary cards rendered dynamically -->
+        </div>
+
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="data-table eval-table">
+              <thead>
+                <tr>
+                  <th style="width: 92px;">ID</th>
+                  <th style="width: 155px;">管线环节 Stage</th>
+                  <th style="width: 195px;">AI 工具链 Tools</th>
+                  <th style="width: 115px;">质量分 (1-5)</th>
+                  <th style="width: 105px;">提效倍率</th>
+                  <th style="width: 150px;">工业化评级</th>
+                  <th style="width: 120px;">状态 Status</th>
+                  <th style="min-width: 210px;">人工介入与质量底线</th>
+                  <th style="min-width: 220px;">实测备注 Notes</th>
+                </tr>
+              </thead>
+              <tbody id="evalTableBody">
+                <!-- Rows rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: THREE-ZONE ASSET MONITOR -->
+      <section id="tab-assets" class="tab-panel" role="tabpanel">
+        <div class="section-header">
+          <div>
+            <h2>三区资产监控与双仓架构 (Three-Zone Asset Monitor)</h2>
+            <p class="section-desc">实时扫描本地工作区三大资产区文件量、占用体积与 <code>manifest.json</code> 溯源清单覆盖情况。</p>
+          </div>
+          <div class="section-actions">
+            <span class="updated-meta" id="assetsUpdatedAt">扫描时间: --</span>
+            <button type="button" class="btn btn-subtle" id="btnRefreshAssets">↻ 重新扫描磁盘</button>
+          </div>
+        </div>
+
+        <div class="zone-cards" id="zoneCards">
+          <!-- 3 zone hero cards rendered dynamically -->
+        </div>
+
+        <div class="assets-detail-grid">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <div>
+                <h3>ArtSource 五大源资产子目录</h3>
+                <span class="panel-sub">SVN Trunk: <code>trunk/ArtSource</code></span>
+              </div>
+              <span class="pill pill-svn" id="artSourceSvnBadge">SVN Checking</span>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table compact-table">
+                <thead>
+                  <tr>
+                    <th>子目录</th>
+                    <th>职责说明</th>
+                    <th class="num">文件数</th>
+                    <th class="num">体积 (MB)</th>
+                    <th class="num">Manifest</th>
+                  </tr>
+                </thead>
+                <tbody id="artSourceTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <div>
+                <h3>Content/DS_AITA 正式资产命名空间</h3>
+                <span class="panel-sub">UE Mount: <code>/Game/DS_AITA/</code></span>
+              </div>
+              <span class="pill pill-svn" id="contentSvnBadge">SVN Checking</span>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table compact-table">
+                <thead>
+                  <tr>
+                    <th>UE 子目录</th>
+                    <th>相对路径</th>
+                    <th class="num">文件数</th>
+                    <th class="num">体积 (MB)</th>
+                  </tr>
+                </thead>
+                <tbody id="ueContentTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Architecture Reference -->
+        <div class="panel-card arch-card">
+          <div class="panel-card-header">
+            <div>
+              <h3>双仓协作与三区资产流转架构参考</h3>
+              <span class="panel-sub">Git（代码 / 配置 / 看板 / 脚本） + Local SVN（大二进制源资产与 UE 资产）</span>
+            </div>
+          </div>
+          <div class="arch-flow">
+            <div class="arch-node arch-node-sandbox">
+              <div class="arch-step">ZONE 1 · 沙盒探索</div>
+              <div class="arch-name">AI_Sandbox/</div>
+              <div class="arch-tag">Git 忽略 · SVN 忽略</div>
+              <p>Banana3 / GPT 原画抽卡、3D GenAI 粗模、DLSS 5 实验迭代，严禁被 UE 工程直接引用。</p>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">→</div>
+            <div class="arch-node arch-node-artsource">
+              <div class="arch-step">ZONE 2 · 源资产定版</div>
+              <div class="arch-name">ArtSource/</div>
+              <div class="arch-tag">Local SVN · 需 manifest.json</div>
+              <p>定版原画、16-bit 高度场、.blend、FBX/USD、Master PBR、VDB 与面部 SDF，入库附带溯源清单。</p>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">→</div>
+            <div class="arch-node arch-node-content">
+              <div class="arch-step">ZONE 3 · UE 5.8 生产</div>
+              <div class="arch-name">Content/DS_AITA/</div>
+              <div class="arch-tag">Local SVN · 二进制加锁</div>
+              <p>经由 Python 质检导入的正式 .uasset / .umap，编辑前执行 <code>svn lock</code> 避免冲突覆盖。</p>
+            </div>
+          </div>
+          <div class="arch-commands">
+            <div class="cmd-box">
+              <span class="cmd-label">二进制编辑加锁</span>
+              <code>svn lock ArtSource/03_Environment/Asset.blend -m "TASK-XXX: edit"</code>
+            </div>
+            <div class="cmd-box">
+              <span class="cmd-label">提交源资产与清单</span>
+              <code>svn commit ArtSource -m "TASK-XXX: update source &amp; manifest.json"</code>
+            </div>
+            <div class="cmd-box">
+              <span class="cmd-label">校验 Manifest 规范</span>
+              <code>python Tools/PM_Dispatch/validate_manifest.py ArtSource/.../manifest.json</code>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Right-hand Task Detail Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="taskDrawer" class="task-drawer hidden" aria-label="任务详情抽屉" role="dialog" aria-modal="true">
+    <div class="drawer-header">
+      <div class="drawer-title-wrap">
+        <div class="drawer-badges" id="drawerBadges"></div>
+        <h2 id="drawerTitle">任务标题</h2>
+      </div>
+      <button type="button" class="btn-icon" id="btnCloseDrawer" title="关闭抽屉 (Esc)" aria-label="关闭">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Status & Meta Control Bar -->
+      <div class="drawer-meta-grid">
+        <div class="meta-item">
+          <label for="drawerStatusSelect">当前状态 Status</label>
+          <select id="drawerStatusSelect" class="control-select"></select>
+        </div>
+        <div class="meta-item">
+          <label for="drawerSessionInput">执行会话 Session ID</label>
+          <div class="inline-input-group">
+            <input type="text" id="drawerSessionInput" class="control-input mono" placeholder="未绑定会话 ID" />
+            <button type="button" class="btn btn-subtle btn-sm" id="btnSaveSession">保存</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div class="drawer-section">
+        <h3 class="drawer-section-title">任务摘要 Summary</h3>
+        <p id="drawerSummary" class="drawer-summary-text"></p>
+      </div>
+
+      <!-- Deliverables -->
+      <div class="drawer-section">
+        <h3 class="drawer-section-title">交付物清单 Deliverables</h3>
+        <ul id="drawerDeliverables" class="deliverable-list"></ul>
+      </div>
+
+      <!-- Interactive QA Gate Checkboxes -->
+      <div class="drawer-section">
+        <div class="drawer-section-head">
+          <h3 class="drawer-section-title">质检门禁 QA Gates</h3>
+          <span id="drawerQaCounter" class="qa-pill">0 / 0</span>
+        </div>
+        <div id="drawerQaList" class="qa-checklist"></div>
+      </div>
+
+      <!-- PM / Director Notes -->
+      <div class="drawer-section">
+        <div class="drawer-section-head">
+          <h3 class="drawer-section-title">PM / 导演备注 Notes</h3>
+          <button type="button" class="btn btn-primary btn-sm" id="btnSaveNotes">保存备注</button>
+        </div>
+        <textarea id="drawerNotes" class="control-textarea" rows="3" placeholder="记录评审意见、阻塞原因或验收结论（将写入 board_data.json）..."></textarea>
+      </div>
+
+      <!-- Markdown Task Card Content -->
+      <div class="drawer-section">
+        <div class="drawer-section-head">
+          <h3 class="drawer-section-title">任务卡文档 Task Card</h3>
+          <span id="drawerTaskFilePath" class="mono muted-path"></span>
+        </div>
+        <div id="drawerMarkdown" class="markdown-body">
+          <div class="md-placeholder">加载任务卡文档...</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

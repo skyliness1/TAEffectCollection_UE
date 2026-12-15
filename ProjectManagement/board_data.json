@@ -1,0 +1,345 @@
+{
+  "project": {
+    "name": "DS_AITA_Lab — UE 5.8 TA & AI 工业化工作流",
+    "root": "G:\\UnrealProject\\TAEffectCollection",
+    "gitRemote": "https://github.com/skyliness1/TAEffectCollection_UE.git",
+    "svnRepo": "file:///D:/VCS_Repos/TAEffectCollection_SVN",
+    "currentPhase": "Phase 0",
+    "updatedAt": "2026-12-15"
+  },
+  "columns": [
+    {
+      "id": "backlog",
+      "title": "Backlog 待规划"
+    },
+    {
+      "id": "ready",
+      "title": "Ready 待派发"
+    },
+    {
+      "id": "dispatched",
+      "title": "Dispatched 执行中"
+    },
+    {
+      "id": "pm_review",
+      "title": "PM Review 初审"
+    },
+    {
+      "id": "user_acceptance",
+      "title": "User Acceptance 待验收"
+    },
+    {
+      "id": "done",
+      "title": "Done 已归档"
+    }
+  ],
+  "phases": [
+    {
+      "id": "Phase 0",
+      "name": "基建与规范定标",
+      "weeks": "W1-W2",
+      "status": "in_progress",
+      "progress": 20
+    },
+    {
+      "id": "Phase 1",
+      "name": "白盒地形与 3C 跑通",
+      "weeks": "W3-W4",
+      "status": "pending",
+      "progress": 0
+    },
+    {
+      "id": "Phase 2",
+      "name": "AI 资产管线与基础生态",
+      "weeks": "W5-W8",
+      "status": "pending",
+      "progress": 0
+    },
+    {
+      "id": "Phase 3",
+      "name": "天象四季与物理交互",
+      "weeks": "W9-W12",
+      "status": "pending",
+      "progress": 0
+    },
+    {
+      "id": "Phase 4",
+      "name": "多风格角色与融合攻坚",
+      "weeks": "W13-W17",
+      "status": "pending",
+      "progress": 0
+    },
+    {
+      "id": "Phase 5",
+      "name": "性能调优与作品集交付",
+      "weeks": "W18-W20",
+      "status": "pending",
+      "progress": 0
+    }
+  ],
+  "tasks": [
+    {
+      "id": "TASK-000",
+      "title": "搭建 Git 仓库、本地 SVN、三区资产架构与可视化派发看板",
+      "phase": "Phase 0",
+      "module": "Infra / VCS / Board",
+      "status": "user_acceptance",
+      "priority": "P0",
+      "engine": "Codex CLI + Antigravity",
+      "sessionId": "codex:01a27a1f-7853-7462-8732-18575051e6ac | agy:5800eb1f-38e1-4a40-95b1-90464a0f0aa3",
+      "summary": "划分代码、正式资产和 AI 试验文件的管理边界，让 PM 能从看板核对任务、派发 CLI 作业并复查结果。",
+      "deliverables": [
+        "Git 忽略规则、本地 SVN 仓库与 Content、ArtSource、AI_Sandbox 三区目录",
+        "可视化看板、任务卡、20 周路线图与 AI 评测矩阵",
+        "Codex 派发脚本、资产溯源 Schema 与校验工具"
+      ],
+      "qaGates": [
+        {
+          "item": "Git 排除三个根资产区，代码与配置可跟踪，SVN 工作副本可用",
+          "passed": true
+        },
+        {
+          "item": "看板显示 6 列、6 个阶段和 10 个任务，状态与任务卡一致",
+          "passed": true
+        },
+        {
+          "item": "两种沙箱的试运行参数互斥，合法与非法清单的退出码符合预期",
+          "passed": true
+        }
+      ],
+      "taskFile": "ProjectManagement/tasks/TASK-000.md",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "TASK-001",
+      "title": "《死亡搁浅》风格四区视觉定标与 Moodboard",
+      "phase": "Phase 0",
+      "module": "Concept / Art",
+      "status": "ready",
+      "priority": "P0",
+      "engine": "Antigravity + Banana3/GPT",
+      "sessionId": "",
+      "summary": "为高地苔原、溪流峡谷、山间湖泊和黑沙滩废墟分别确定色板、空间层次与取景方向，用异象云统一天际线。",
+      "deliverables": [
+        "四区 Moodboard 与主辅色板",
+        "异象云对照图和机位、光比、行进路线标注",
+        "EVAL-01 生成记录与人工修订耗时"
+      ],
+      "qaGates": [
+        {
+          "item": "每区至少有一张标明动线和视觉焦点的参考图",
+          "passed": false
+        },
+        {
+          "item": "同一机位可对照普通天空与异象云，远景轮廓清晰",
+          "passed": false
+        },
+        {
+          "item": "提示词、模型版本和选图理由可追溯",
+          "passed": false
+        }
+      ],
+      "taskFile": "ProjectManagement/tasks/TASK-001.md",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "TASK-002",
+      "title": "编写 UE 5.8 与 Blender 工程规范及 MPC_GlobalWorldState 接口契约",
+      "phase": "Phase 0",
+      "module": "Architecture / Shader",
+      "status": "ready",
+      "priority": "P0",
+      "engine": "Codex CLI",
+      "sessionId": "",
+      "summary": "统一命名、单位、坐标轴和导入约定，明确全局环境参数由谁写入、哪些材质读取。",
+      "deliverables": [
+        "UE 5.8 与 Blender 工程规范及命名示例",
+        "MPC_GlobalWorldState 参数表与读写示例"
+      ],
+      "qaGates": [
+        {
+          "item": "用一米测试体核对导入尺寸、轴向和枢轴",
+          "passed": false
+        },
+        {
+          "item": "每个参数有类型、单位、范围、默认值和写入方",
+          "passed": false
+        },
+        {
+          "item": "提供晴天与降雨两组示例值及材质预期表现",
+          "passed": false
+        }
+      ],
+      "taskFile": "ProjectManagement/tasks/TASK-002.md",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "TASK-003",
+      "title": "实现 Blender 一键导出与 UE 5.8 Python 导入质检 v0.1",
+      "phase": "Phase 0",
+      "module": "Tooling / Pipeline",
+      "status": "backlog",
+      "priority": "P1",
+      "engine": "Codex CLI",
+      "sessionId": "",
+      "summary": "按 TASK-002 的规范检查命名、缩放、轴向与 UV，导入前列出不合格项并指明修复方法。",
+      "deliverables": [
+        "Blender 规范化导出脚本",
+        "UE Python 导入质检脚本与样例报告"
+      ],
+      "qaGates": [
+        {
+          "item": "合规样例导入后尺寸与枢轴保持一致",
+          "passed": false
+        },
+        {
+          "item": "错误样例能定位到对象和违规字段，重复导入不产生重名副本",
+          "passed": false
+        }
+      ],
+      "taskFile": "ProjectManagement/tasks/TASK-003.md",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "TASK-004",
+      "title": "AI 沙盒首测：玄武岩建模与 DLSS 5 贴图细化对比",
+      "phase": "Phase 0",
+      "module": "AI Sandbox",
+      "status": "backlog",
+      "priority": "P1",
+      "engine": "Codex CLI + Antigravity",
+      "sessionId": "",
+      "summary": "用同一组玄武岩参考图对比 3D 生成模型与 6.3 Astra + Blender 程序化建模，固定机位评估 DLSS 5 细化前后的表面表现。",
+      "deliverables": [
+        "两条建模路线的对照样本与溯源清单",
+        "同机位细节对照图及 EVAL-02、EVAL-03 工时记录"
+      ],
+      "qaGates": [
+        {
+          "item": "对照组使用相同尺度、光照、机位和输出分辨率",
+          "passed": false
+        },
+        {
+          "item": "记录几何缺陷、纹理稳定性和人工返修时长",
+          "passed": false
+        },
+        {
+          "item": "清单校验通过，无法运行的测试注明原因并保留待测状态",
+          "passed": false
+        }
+      ],
+      "taskFile": "ProjectManagement/tasks/TASK-004.md",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "TASK-101",
+      "title": "里程碑：四区地形白盒与 3C 验证",
+      "phase": "Phase 1",
+      "module": "Level / 3C",
+      "status": "backlog",
+      "priority": "P1",
+      "engine": "Codex CLI + Antigravity",
+      "sessionId": "",
+      "summary": "串联四区白盒，验证角色、镜头与操控在坡地和狭窄通道中的表现。",
+      "deliverables": [
+        "白盒关卡与连续跑图录像"
+      ],
+      "qaGates": [
+        {
+          "item": "完整路线可通行，镜头遮挡问题有记录",
+          "passed": false
+        }
+      ],
+      "taskFile": "ProjectManagement/tasks/TASK-101.md",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "TASK-201",
+      "title": "里程碑：AI 生态资产与水体",
+      "phase": "Phase 2",
+      "module": "Environment / PCG",
+      "status": "backlog",
+      "priority": "P1",
+      "engine": "Codex CLI + Antigravity",
+      "sessionId": "",
+      "summary": "将山石、植被散布与溪流、湖泊整合到四区地形。",
+      "deliverables": [
+        "生态样区、水体材质与散布规则"
+      ],
+      "qaGates": [
+        {
+          "item": "散布可复现，水岸过渡自然，主路径无阻挡",
+          "passed": false
+        }
+      ],
+      "taskFile": "ProjectManagement/tasks/TASK-201.md",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "TASK-301",
+      "title": "里程碑：全局天象、四季与交互",
+      "phase": "Phase 3",
+      "module": "Weather / Interaction",
+      "status": "backlog",
+      "priority": "P1",
+      "engine": "Codex CLI + Antigravity",
+      "sessionId": "",
+      "summary": "通过全局环境参数驱动云层、季节变化与地表物理反馈。",
+      "deliverables": [
+        "四季切换与交互演示关卡"
+      ],
+      "qaGates": [
+        {
+          "item": "同机位可复现四季状态，交互反馈随环境同步变化",
+          "passed": false
+        }
+      ],
+      "taskFile": "ProjectManagement/tasks/TASK-301.md",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "TASK-401",
+      "title": "里程碑：多风格角色与场景融合",
+      "phase": "Phase 4",
+      "module": "Character / Lookdev",
+      "status": "backlog",
+      "priority": "P1",
+      "engine": "Codex CLI + Antigravity",
+      "sessionId": "",
+      "summary": "在同一场景中对照写实与 NPR 角色的光照、轮廓及环境响应。",
+      "deliverables": [
+        "多风格角色同场景对照与材质说明"
+      ],
+      "qaGates": [
+        {
+          "item": "昼夜切换后两种风格的角色轮廓可辨，接触阴影一致",
+          "passed": false
+        }
+      ],
+      "taskFile": "ProjectManagement/tasks/TASK-401.md",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "TASK-501",
+      "title": "里程碑：性能调优与作品集交付",
+      "phase": "Phase 5",
+      "module": "Performance / Portfolio",
+      "status": "backlog",
+      "priority": "P1",
+      "engine": "Codex CLI + Antigravity",
+      "sessionId": "",
+      "summary": "固定设备和路线复测性能，整理技术拆解、作品集视频与 AI 评测结论。",
+      "deliverables": [
+        "优化前后性能报告、作品集视频与技术文档"
+      ],
+      "qaGates": [
+        {
+          "item": "帧耗对照可复测，演示可播放，评测结论有原始记录支持",
+          "passed": false
+        }
+      ],
+      "taskFile": "ProjectManagement/tasks/TASK-501.md",
+      "updatedAt": "2026-12-15"
+    }
+  ]
+}

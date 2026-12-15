@@ -1,0 +1,82 @@
+{
+  "updatedAt": "2026-12-15",
+  "entries": [
+    {
+      "id": "EVAL-01",
+      "stage": "场景概设 & 色板",
+      "aiTools": "Banana3 + GPT",
+      "qualityScore": null,
+      "speedup": "待测",
+      "humanIntervention": "空间动线可行性、摄影机构图与光比把控",
+      "industrialRating": "待定",
+      "status": "pending",
+      "notes": "Phase 0 TASK-001 首次验证"
+    },
+    {
+      "id": "EVAL-02",
+      "stage": "野外山石与废墟",
+      "aiTools": "3D GenAI vs 6.3 Astra + Blender",
+      "qualityScore": null,
+      "speedup": "待测",
+      "humanIntervention": "核对真实尺度，修复拓扑、UV 与碰撞体",
+      "industrialRating": "待定",
+      "status": "pending",
+      "notes": "Phase 0 TASK-004 先测玄武岩，Phase 2 再测废墟"
+    },
+    {
+      "id": "EVAL-03",
+      "stage": "贴图与微表面细化",
+      "aiTools": "生成贴图 + DLSS 5 神经细化",
+      "qualityScore": null,
+      "speedup": "待测",
+      "humanIntervention": "核对粗糙度与法线，检查重复纹理和移动镜头闪烁",
+      "industrialRating": "待定",
+      "status": "pending",
+      "notes": "Phase 0 TASK-004 记录工具可用性和同机位对照"
+    },
+    {
+      "id": "EVAL-04",
+      "stage": "植被与 PCG 散布",
+      "aiTools": "LLM 辅助 PCG / GeoNodes",
+      "qualityScore": null,
+      "speedup": "待测",
+      "humanIntervention": "按坡度与湿度校正物种分布，清理路径穿插",
+      "industrialRating": "待定",
+      "status": "pending",
+      "notes": "Phase 2 TASK-201 固定随机种子复测"
+    },
+    {
+      "id": "EVAL-05",
+      "stage": "天气/云系/材质",
+      "aiTools": "LLM 辅助 HLSL / Material 节点",
+      "qualityScore": null,
+      "speedup": "待测",
+      "humanIntervention": "检查参数范围、天气过渡与 GPU 帧耗",
+      "industrialRating": "待定",
+      "status": "pending",
+      "notes": "Phase 3 TASK-301 对照四季预设"
+    },
+    {
+      "id": "EVAL-06",
+      "stage": "角色资产与跨风格融合",
+      "aiTools": "AI 辅助建模贴图 + 写实/NPR 融合 Shader",
+      "qualityScore": null,
+      "speedup": "待测",
+      "humanIntervention": "校正骨骼权重、材质分区与轮廓光",
+      "industrialRating": "待定",
+      "status": "pending",
+      "notes": "Phase 4 TASK-401 同场景对照"
+    },
+    {
+      "id": "EVAL-07",
+      "stage": "动作与 3C 辅助",
+      "aiTools": "AI 生动作 + LLM 辅助逻辑",
+      "qualityScore": null,
+      "speedup": "待测",
+      "humanIntervention": "修正脚底滑动、镜头碰撞和输入响应",
+      "industrialRating": "待定",
+      "status": "pending",
+      "notes": "Phase 1 TASK-101 复测坡地与狭窄通道"
+    }
+  ]
+}

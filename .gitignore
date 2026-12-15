@@ -1,0 +1,31 @@
+# UE build outputs, caches and local state at any depth
+Binaries/
+Intermediate/
+DerivedDataCache/
+Saved/
+
+# Keep plugin source, configuration and shaders. Exclude generated plugin files.
+Plugins/*/Binaries/
+Plugins/*/Intermediate/
+Plugins/*/Saved/
+
+# Generated IDE metadata and solutions. Keep .vsconfig.
+.vs/
+.idea/
+*.sln
+*.slnx
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+
+# Root asset zones only. Git must never manage the SVN or scratch trees.
+/Content/
+/ArtSource/
+/AI_Sandbox/
+
+# Dispatch transcripts may be large. Keep final Markdown reports and .gitkeep.
+/ProjectManagement/logs/*.log
+/ProjectManagement/logs/*.tmp
+!/ProjectManagement/logs/.gitkeep

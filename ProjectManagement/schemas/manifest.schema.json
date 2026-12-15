@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI 资产溯源清单",
+  "type": "object",
+  "required": [
+    "asset_id",
+    "task_id",
+    "zone",
+    "source_tool",
+    "model_version",
+    "prompt",
+    "seed",
+    "created_at",
+    "post_process_steps",
+    "ue_target_path",
+    "qa_status"
+  ],
+  "properties": {
+    "asset_id": {
+      "$ref": "#/$defs/text"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^TASK-[0-9]{3,}$"
+    },
+    "zone": {
+      "enum": [
+        "01_Concept",
+        "02_Terrain",
+        "03_Environment",
+        "04_VFX_Weather",
+        "05_Characters"
+      ]
+    },
+    "source_tool": {
+      "$ref": "#/$defs/text"
+    },
+    "model_version": {
+      "$ref": "#/$defs/text"
+    },
+    "prompt": {
+      "$ref": "#/$defs/text"
+    },
+    "seed": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "$ref": "#/$defs/text"
+        }
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "post_process_steps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "ue_target_path": {
+      "$ref": "#/$defs/text"
+    },
+    "qa_status": {
+      "enum": [
+        "draft",
+        "approved",
+        "rejected"
+      ]
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  }
+}

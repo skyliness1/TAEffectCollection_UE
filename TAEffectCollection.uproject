@@ -1,0 +1,22 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "{2BFD7A65-493B-883D-7F34-1DB9E5B016EB}",
+	"Category": "",
+	"Description": "",
+	"Modules": [
+		{
+			"Name": "TAEffectCollection",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "ModelingToolsEditorMode",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Editor"
+			]
+		}
+	]
+}

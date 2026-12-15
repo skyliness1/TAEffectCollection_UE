@@ -1,0 +1,19 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.0.1",
+  "FriendlyName": "WuWaRenderCore",
+  "Description": "Wuthering Waves Character Render Pipeline For UE5.8",
+  "Category": "Rendering",
+  "CreatedBy": "Thallium Acid",
+  "EngineVersion": "5.8.0",
+  "CanContainContent": false,
+  "Modules": [
+    {
+      "Name": "WuWaRenderCore",
+      "Type": "Runtime",
+      "LoadingPhase": "PostConfigInit"
+    }
+  ],
+  "EnabledByDefault": true
+}
