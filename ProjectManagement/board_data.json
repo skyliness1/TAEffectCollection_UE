@@ -5,7 +5,7 @@
     "gitRemote": "https://github.com/skyliness1/TAEffectCollection_UE.git",
     "svnRepo": "file:///D:/VCS_Repos/TAEffectCollection_SVN",
     "currentPhase": "Phase 0",
-    "updatedAt": "2026-12-15"
+    "updatedAt": "2026-12-16"
   },
   "columns": [
     {
@@ -39,7 +39,7 @@
       "name": "基建与规范定标",
       "weeks": "W1-W2",
       "status": "in_progress",
-      "progress": 30
+      "progress": 65
     },
     {
       "id": "Phase 1",
@@ -112,66 +112,66 @@
     },
     {
       "id": "TASK-001",
-      "title": "《死亡搁浅》风格四区视觉定标与 Moodboard",
+      "title": "《死亡搁浅》风格多地貌复合生态与程序化天象概念定标 (v3 真实比例与冰川地貌精修)",
       "phase": "Phase 0",
       "module": "Concept / Art",
       "status": "dispatched",
       "priority": "P0",
       "engine": "Antigravity + Banana3/GPT",
-      "sessionId": "",
-      "summary": "为高地苔原、溪流峡谷、山间湖泊和黑沙滩废墟分别确定色板、空间层次与取景方向，用异象云统一天际线。",
+      "sessionId": "v1:af7836d5 | v2:3f20d51b | v3:dispatching",
+      "summary": "在认可 v2 场景结构、氛围与 4 态同机位气象基础上，按真实地理尺度与地貌逻辑重构流域比例（消除微缩比例失调），丰富湖后冰川 U 形谷的辫状冲积扇、悬谷阶梯瀑布、侧碛垄与海拔植被垂直带谱。",
       "deliverables": [
-        "四区 Moodboard 与主辅色板",
-        "异象云对照图和机位、光比、行进路线标注",
-        "EVAL-01 生成记录与人工修订耗时"
+        "真实地理比例的大世界流域总览图（区分 2km 核心可玩区 / 中景冰川阶梯谷 / 12km 永冻雪峰与远景小岛）",
+        "湖泊后方多层次冰川地貌特写图（辫状融水三角洲、悬谷瀑布、玄武岩台地与针叶林→苔原→永冻带谱）",
+        "保留 v2 已验证的岸边观测站 4 态同机位程序化气象图组 + v3 更新版溯源清单"
       ],
       "qaGates": [
         {
-          "item": "每区至少有一张标明动线和视觉焦点的参考图",
+          "item": "观测站/小桥、湖泊、密林、峡谷与永冻雪峰符合真实北欧峡湾地理比例与空气透视纵深",
           "passed": false
         },
         {
-          "item": "同一机位可对照普通天空与异象云，远景轮廓清晰",
+          "item": "湖泊后方冰川谷具备丰富次级地貌（冲积扇/悬谷瀑布/侧碛垄/垂直植被带），消除单调感",
           "passed": false
         },
         {
-          "item": "提示词、模型版本和选图理由可追溯",
+          "item": "v2 同机位四态气象逻辑与 v3 真实比例总览图在风格、架构与清单溯源上完全统一",
           "passed": false
         }
       ],
       "taskFile": "ProjectManagement/tasks/TASK-001.md",
-      "updatedAt": "2026-12-15"
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "TASK-002",
-      "title": "编写 UE 5.8 与 Blender 工程规范及 MPC_GlobalWorldState 接口契约",
+      "title": "UE 5.8 + Blender 弹性工程规范与开放式程序化天象 MPC 契约 (v2)",
       "phase": "Phase 0",
       "module": "Architecture / Shader",
-      "status": "dispatched",
+      "status": "done",
       "priority": "P0",
       "engine": "Codex CLI",
-      "sessionId": "",
-      "summary": "统一命名、单位、坐标轴和导入约定，明确全局环境参数由谁写入、哪些材质读取。",
+      "sessionId": "v1:01a27a30 | v2:01a27f60-8fc0-7c52-8962-8ca0597ce415",
+      "summary": "采用“硬底线 + 开放式 TA 效果实验室”分层规范，并将 MPC_GlobalWorldState 升级为支持多层程序化云系、局地气象单元、海面风浪强耦合、多地貌四季变化及自定义扩展槽位的可组合架构。",
       "deliverables": [
-        "UE 5.8 与 Blender 工程规范及命名示例",
-        "MPC_GlobalWorldState 参数表与读写示例"
+        "弹性分级版 UE 5.8 + Blender 工程规范（含 Experiments 自由实验区与全地貌分类）",
+        "升级版 MPC_GlobalWorldState 开放契约文档 + JSON + 可组合 WeatherProfile Schema（含 8 套典型预设与自由插值规则）"
       ],
       "qaGates": [
         {
-          "item": "用一米测试体核对导入尺寸、轴向和枢轴",
-          "passed": false
+          "item": "一米测试体导入尺寸、轴向和枢轴已实测通过，规范明确区分硬底线与 TA 自由实验区",
+          "passed": true
         },
         {
-          "item": "每个参数有类型、单位、范围、默认值和写入方",
-          "passed": false
+          "item": "MPC 支持多层云系、局地气象单元、海面-天气物理耦合、茂密森林/永冻/河口参数及自定义扩展槽位",
+          "passed": true
         },
         {
-          "item": "提供晴天与降雨两组示例值及材质预期表现",
-          "passed": false
+          "item": "提供可扩展 WeatherProfile Schema 与 ≥8 组可自由组合/插值的天象四季预设及材质预期表现",
+          "passed": true
         }
       ],
       "taskFile": "ProjectManagement/tasks/TASK-002.md",
-      "updatedAt": "2026-12-15"
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "TASK-003",

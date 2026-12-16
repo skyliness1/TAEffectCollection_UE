@@ -1,0 +1,1276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ds-aita:weather-profile:2.0.0",
+  "title": "DS_AITA WeatherProfile v2",
+  "description": "Provide sparse mpc_overrides or a complete resolved values snapshot. Unknown phenomena belong in custom_extensions. Metadata and cloud names are open.",
+  "type": "object",
+  "required": [
+    "id"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "label": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "cloud_genera": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    "mpc_overrides": {
+      "$ref": "#/$defs/parameters"
+    },
+    "values": {
+      "$ref": "#/$defs/parameters",
+      "required": [
+        "TimeOfDay_Hours",
+        "SunElevation_Norm",
+        "NightFactor",
+        "CloudCoverage",
+        "AnomalyStormIntensity",
+        "FunnelCloudProximity",
+        "RainIntensity",
+        "SnowIntensity",
+        "FogDensityScale",
+        "LightningFlash",
+        "WindStrength_Norm",
+        "WindGustFrequency",
+        "Season_Continuous",
+        "SeasonWeight_Spring",
+        "SeasonWeight_Summer",
+        "SeasonWeight_Autumn",
+        "SeasonWeight_Winter",
+        "FoliageDryness",
+        "GlobalWetness",
+        "PuddleFillLevel",
+        "RainStreakSpeed",
+        "SnowCoverage",
+        "SnowHeightBias_Z",
+        "FrostIntensity",
+        "WindDirection_Strength",
+        "RiverFlowSpeedScale",
+        "OceanWaveAmplitude",
+        "OceanFoamIntensity",
+        "SunDirection_Color",
+        "PlayerWorldPos_Radius",
+        "PlayerVelocity_Speed",
+        "Char_EnvLightSoftness",
+        "Char_RimAttenuation",
+        "Char_NPR_ShadowTint",
+        "Char_NPR_WetnessFaceMask",
+        "Char_SnowAccumulationScale",
+        "Cloud_LowCoverage",
+        "Cloud_LowBase_m",
+        "Cloud_LowThickness_m",
+        "Cloud_LowDrift_mps",
+        "Cloud_MidCoverage",
+        "Cloud_MidBase_m",
+        "Cloud_MidThickness_m",
+        "Cloud_MidDrift_mps",
+        "Cloud_HighCoverage",
+        "Cloud_HighBase_m",
+        "Cloud_HighThickness_m",
+        "Cloud_HighDrift_mps",
+        "Cloud_AnvilDevelopment",
+        "Cloud_OpticalDensity",
+        "Cloud_SunBreakIntensity",
+        "Atmosphere_ScatteringScale",
+        "ValleyFog_Density",
+        "ValleyFog_HeightFalloff",
+        "SeaFog_AdvectionBank",
+        "RainShaft_VirgaIntensity",
+        "Storm_SquallIntensity",
+        "WeatherCell_WorldPos_Radius",
+        "WeatherCell_SwirlOrUpdraft",
+        "Lightning_WorldPos_Intensity",
+        "Sky_SpecialPhenomenaIntensity",
+        "AmbientSkyLightAttenuation",
+        "Shadow_SunHardness",
+        "Visibility_Distance_m",
+        "Ocean_BeaufortScale",
+        "Ocean_SwellAmplitude_cm",
+        "Ocean_WaveAmplitude",
+        "Ocean_WaveChoppiness",
+        "Ocean_WhitecapFoam",
+        "Estuary_TideLevel_cm",
+        "Estuary_FlowTurbulence",
+        "Permafrost_SnowLine_Z",
+        "Forest_AutumnHueShift",
+        "Forest_LeafDropRate",
+        "Forest_CanopySnowLoad",
+        "Forest_CanopyWindTurbulence",
+        "Observatory_WarmLightGain",
+        "Custom_EnvScalar_01",
+        "Custom_EnvScalar_02",
+        "Custom_EnvScalar_03",
+        "Custom_EnvScalar_04",
+        "Custom_EnvVector_01",
+        "Custom_EnvVector_02"
+      ]
+    },
+    "custom_extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "mpc_overrides"
+      ]
+    },
+    {
+      "required": [
+        "values"
+      ]
+    }
+  ],
+  "additionalProperties": true,
+  "$defs": {
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "TimeOfDay_Hours": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "SunElevation_Norm": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "NightFactor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "CloudCoverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "AnomalyStormIntensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "FunnelCloudProximity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "RainIntensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "SnowIntensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "FogDensityScale": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "LightningFlash": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "WindStrength_Norm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "WindGustFrequency": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "Season_Continuous": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "SeasonWeight_Spring": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "SeasonWeight_Summer": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "SeasonWeight_Autumn": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "SeasonWeight_Winter": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "FoliageDryness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "GlobalWetness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "PuddleFillLevel": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "RainStreakSpeed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "SnowCoverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "SnowHeightBias_Z": {
+          "type": "number",
+          "minimum": -5000,
+          "maximum": 5000
+        },
+        "FrostIntensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "WindDirection_Strength": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          ]
+        },
+        "RiverFlowSpeedScale": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "OceanWaveAmplitude": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "OceanFoamIntensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "SunDirection_Color": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            }
+          ]
+        },
+        "PlayerWorldPos_Radius": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -10000000,
+              "maximum": 10000000
+            },
+            {
+              "type": "number",
+              "minimum": -10000000,
+              "maximum": 10000000
+            },
+            {
+              "type": "number",
+              "minimum": -10000000,
+              "maximum": 10000000
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2000
+            }
+          ]
+        },
+        "PlayerVelocity_Speed": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          ]
+        },
+        "Char_EnvLightSoftness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Char_RimAttenuation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Char_NPR_ShadowTint": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          ]
+        },
+        "Char_NPR_WetnessFaceMask": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Char_SnowAccumulationScale": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "Cloud_LowCoverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Cloud_LowBase_m": {
+          "type": "number",
+          "minimum": -500,
+          "maximum": 25000
+        },
+        "Cloud_LowThickness_m": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 20000
+        },
+        "Cloud_LowDrift_mps": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -150,
+              "maximum": 150
+            },
+            {
+              "type": "number",
+              "minimum": -150,
+              "maximum": 150
+            },
+            {
+              "type": "number",
+              "minimum": -50,
+              "maximum": 50
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          ]
+        },
+        "Cloud_MidCoverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Cloud_MidBase_m": {
+          "type": "number",
+          "minimum": -500,
+          "maximum": 25000
+        },
+        "Cloud_MidThickness_m": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 20000
+        },
+        "Cloud_MidDrift_mps": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -150,
+              "maximum": 150
+            },
+            {
+              "type": "number",
+              "minimum": -150,
+              "maximum": 150
+            },
+            {
+              "type": "number",
+              "minimum": -50,
+              "maximum": 50
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          ]
+        },
+        "Cloud_HighCoverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Cloud_HighBase_m": {
+          "type": "number",
+          "minimum": -500,
+          "maximum": 25000
+        },
+        "Cloud_HighThickness_m": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 20000
+        },
+        "Cloud_HighDrift_mps": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -150,
+              "maximum": 150
+            },
+            {
+              "type": "number",
+              "minimum": -150,
+              "maximum": 150
+            },
+            {
+              "type": "number",
+              "minimum": -50,
+              "maximum": 50
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          ]
+        },
+        "Cloud_AnvilDevelopment": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Cloud_OpticalDensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Cloud_SunBreakIntensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Atmosphere_ScatteringScale": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "ValleyFog_Density": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "ValleyFog_HeightFalloff": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "SeaFog_AdvectionBank": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "RainShaft_VirgaIntensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Storm_SquallIntensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "WeatherCell_WorldPos_Radius": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -10000000,
+              "maximum": 10000000
+            },
+            {
+              "type": "number",
+              "minimum": -10000000,
+              "maximum": 10000000
+            },
+            {
+              "type": "number",
+              "minimum": -10000000,
+              "maximum": 10000000
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5000000
+            }
+          ]
+        },
+        "WeatherCell_SwirlOrUpdraft": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Lightning_WorldPos_Intensity": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -10000000,
+              "maximum": 10000000
+            },
+            {
+              "type": "number",
+              "minimum": -10000000,
+              "maximum": 10000000
+            },
+            {
+              "type": "number",
+              "minimum": -10000000,
+              "maximum": 10000000
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          ]
+        },
+        "Sky_SpecialPhenomenaIntensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "AmbientSkyLightAttenuation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Shadow_SunHardness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Visibility_Distance_m": {
+          "type": "number",
+          "minimum": 50,
+          "maximum": 30000
+        },
+        "Ocean_BeaufortScale": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "Ocean_SwellAmplitude_cm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600
+        },
+        "Ocean_WaveAmplitude": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "Ocean_WaveChoppiness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Ocean_WhitecapFoam": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Estuary_TideLevel_cm": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "Estuary_FlowTurbulence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Permafrost_SnowLine_Z": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "Forest_AutumnHueShift": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Forest_LeafDropRate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Forest_CanopySnowLoad": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Forest_CanopyWindTurbulence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Observatory_WarmLightGain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "Custom_EnvScalar_01": {
+          "type": "number",
+          "minimum": -10000000.0,
+          "maximum": 10000000.0
+        },
+        "Custom_EnvScalar_02": {
+          "type": "number",
+          "minimum": -10000000.0,
+          "maximum": 10000000.0
+        },
+        "Custom_EnvScalar_03": {
+          "type": "number",
+          "minimum": -10000000.0,
+          "maximum": 10000000.0
+        },
+        "Custom_EnvScalar_04": {
+          "type": "number",
+          "minimum": -10000000.0,
+          "maximum": 10000000.0
+        },
+        "Custom_EnvVector_01": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -10000000.0,
+              "maximum": 10000000.0
+            },
+            {
+              "type": "number",
+              "minimum": -10000000.0,
+              "maximum": 10000000.0
+            },
+            {
+              "type": "number",
+              "minimum": -10000000.0,
+              "maximum": 10000000.0
+            },
+            {
+              "type": "number",
+              "minimum": -10000000.0,
+              "maximum": 10000000.0
+            }
+          ]
+        },
+        "Custom_EnvVector_02": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -10000000.0,
+              "maximum": 10000000.0
+            },
+            {
+              "type": "number",
+              "minimum": -10000000.0,
+              "maximum": 10000000.0
+            },
+            {
+              "type": "number",
+              "minimum": -10000000.0,
+              "maximum": 10000000.0
+            },
+            {
+              "type": "number",
+              "minimum": -10000000.0,
+              "maximum": 10000000.0
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "Storm_SquallIntensity"
+                ],
+                "properties": {
+                  "Storm_SquallIntensity": {
+                    "minimum": 0.8
+                  }
+                }
+              },
+              {
+                "required": [
+                  "WeatherCell_SwirlOrUpdraft"
+                ],
+                "properties": {
+                  "WeatherCell_SwirlOrUpdraft": {
+                    "minimum": 0.8
+                  }
+                }
+              },
+              {
+                "required": [
+                  "AnomalyStormIntensity"
+                ],
+                "properties": {
+                  "AnomalyStormIntensity": {
+                    "minimum": 0.8
+                  }
+                }
+              },
+              {
+                "required": [
+                  "FunnelCloudProximity"
+                ],
+                "properties": {
+                  "FunnelCloudProximity": {
+                    "minimum": 0.8
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "Ocean_BeaufortScale": {
+                "minimum": 8
+              },
+              "Ocean_WaveAmplitude": {
+                "minimum": 275
+              },
+              "OceanWaveAmplitude": {
+                "minimum": 275
+              },
+              "Ocean_WhitecapFoam": {
+                "minimum": 0.66
+              },
+              "OceanFoamIntensity": {
+                "minimum": 0.66
+              },
+              "Ocean_WaveChoppiness": {
+                "minimum": 0.8
+              },
+              "Estuary_FlowTurbulence": {
+                "minimum": 0.43
+              },
+              "Cloud_LowCoverage": {
+                "minimum": 0.8
+              },
+              "CloudCoverage": {
+                "minimum": 0.8
+              },
+              "AmbientSkyLightAttenuation": {
+                "minimum": 0.68
+              },
+              "Visibility_Distance_m": {
+                "maximum": 1010
+              },
+              "SunDirection_Color": {
+                "prefixItems": [
+                  true,
+                  true,
+                  true,
+                  {
+                    "maximum": 0
+                  }
+                ]
+              },
+              "Shadow_SunHardness": {
+                "maximum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "WindStrength_Norm"
+            ],
+            "properties": {
+              "WindStrength_Norm": {
+                "minimum": 0.8
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "Ocean_BeaufortScale": {
+                "minimum": 8
+              },
+              "Ocean_WaveAmplitude": {
+                "minimum": 275
+              },
+              "OceanWaveAmplitude": {
+                "minimum": 275
+              },
+              "Ocean_WhitecapFoam": {
+                "minimum": 0.66
+              },
+              "OceanFoamIntensity": {
+                "minimum": 0.66
+              },
+              "Ocean_WaveChoppiness": {
+                "minimum": 0.8
+              },
+              "Estuary_FlowTurbulence": {
+                "minimum": 0.43
+              },
+              "Cloud_LowCoverage": {
+                "minimum": 0.8
+              },
+              "CloudCoverage": {
+                "minimum": 0.8
+              },
+              "AmbientSkyLightAttenuation": {
+                "minimum": 0.68
+              },
+              "Visibility_Distance_m": {
+                "maximum": 1010
+              },
+              "SunDirection_Color": {
+                "prefixItems": [
+                  true,
+                  true,
+                  true,
+                  {
+                    "maximum": 0
+                  }
+                ]
+              },
+              "Shadow_SunHardness": {
+                "maximum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "Ocean_BeaufortScale"
+            ],
+            "properties": {
+              "Ocean_BeaufortScale": {
+                "minimum": 8
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "Ocean_BeaufortScale": {
+                "minimum": 8
+              },
+              "Ocean_WaveAmplitude": {
+                "minimum": 275
+              },
+              "OceanWaveAmplitude": {
+                "minimum": 275
+              },
+              "Ocean_WhitecapFoam": {
+                "minimum": 0.66
+              },
+              "OceanFoamIntensity": {
+                "minimum": 0.66
+              },
+              "Ocean_WaveChoppiness": {
+                "minimum": 0.8
+              },
+              "Estuary_FlowTurbulence": {
+                "minimum": 0.43
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "Ocean_BeaufortScale"
+            ],
+            "properties": {
+              "Ocean_BeaufortScale": {
+                "minimum": 8.4
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "Cloud_LowCoverage": {
+                "minimum": 0.8
+              },
+              "CloudCoverage": {
+                "minimum": 0.8
+              },
+              "AmbientSkyLightAttenuation": {
+                "minimum": 0.68
+              },
+              "Visibility_Distance_m": {
+                "maximum": 1010
+              },
+              "SunDirection_Color": {
+                "prefixItems": [
+                  true,
+                  true,
+                  true,
+                  {
+                    "maximum": 0
+                  }
+                ]
+              },
+              "Shadow_SunHardness": {
+                "maximum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "RainIntensity"
+                ],
+                "properties": {
+                  "RainIntensity": {
+                    "minimum": 0.8
+                  }
+                }
+              },
+              {
+                "required": [
+                  "SnowIntensity"
+                ],
+                "properties": {
+                  "SnowIntensity": {
+                    "minimum": 0.8
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "Ocean_BeaufortScale": {
+                "minimum": 6.4
+              },
+              "Cloud_LowCoverage": {
+                "minimum": 0.8
+              },
+              "CloudCoverage": {
+                "minimum": 0.8
+              },
+              "AmbientSkyLightAttenuation": {
+                "minimum": 0.68
+              },
+              "Visibility_Distance_m": {
+                "maximum": 1010
+              },
+              "SunDirection_Color": {
+                "prefixItems": [
+                  true,
+                  true,
+                  true,
+                  {
+                    "maximum": 0
+                  }
+                ]
+              },
+              "Shadow_SunHardness": {
+                "maximum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "RainIntensity"
+            ],
+            "properties": {
+              "RainIntensity": {
+                "minimum": 0.8
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "GlobalWetness": {
+                "minimum": 0.8
+              },
+              "SnowIntensity": {
+                "maximum": 0.2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "SnowIntensity"
+            ],
+            "properties": {
+              "SnowIntensity": {
+                "minimum": 0.8
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "RainIntensity": {
+                "maximum": 0.2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "NightFactor"
+            ],
+            "properties": {
+              "NightFactor": {
+                "minimum": 1
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "SunDirection_Color": {
+                "prefixItems": [
+                  true,
+                  true,
+                  true,
+                  {
+                    "maximum": 0
+                  }
+                ]
+              },
+              "Shadow_SunHardness": {
+                "maximum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "SunElevation_Norm"
+            ],
+            "properties": {
+              "SunElevation_Norm": {
+                "maximum": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "SunDirection_Color": {
+                "prefixItems": [
+                  true,
+                  true,
+                  true,
+                  {
+                    "maximum": 0
+                  }
+                ]
+              },
+              "Shadow_SunHardness": {
+                "maximum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "WeatherCell_SwirlOrUpdraft"
+            ],
+            "properties": {
+              "WeatherCell_SwirlOrUpdraft": {
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "WeatherCell_WorldPos_Radius": {
+                "prefixItems": [
+                  true,
+                  true,
+                  true,
+                  {
+                    "exclusiveMinimum": 0
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "$comment": "Thresholds apply to supplied pairs only. After merging, resolve and validate full values with MPC_GlobalWorldState_Contract.md. Cross-field arithmetic, unit vectors, seasonal weights and exact curves require the semantic validator."
+    }
+  }
+}
