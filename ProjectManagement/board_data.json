@@ -39,7 +39,7 @@
       "name": "基建与规范定标",
       "weeks": "W1-W2",
       "status": "in_progress",
-      "progress": 65
+      "progress": 75
     },
     {
       "id": "Phase 1",
@@ -115,10 +115,10 @@
       "title": "《死亡搁浅》风格多地貌复合生态与程序化天象概念定标 (v3 真实比例与冰川地貌精修)",
       "phase": "Phase 0",
       "module": "Concept / Art",
-      "status": "dispatched",
+      "status": "done",
       "priority": "P0",
       "engine": "Antigravity + Banana3/GPT",
-      "sessionId": "v1:af7836d5 | v2:3f20d51b | v3:dispatching",
+      "sessionId": "v1:af7836d5 | v2:3f20d51b | v3:82901b56-b92a-49b0-8f9d-1f02f6980098",
       "summary": "在认可 v2 场景结构、氛围与 4 态同机位气象基础上，按真实地理尺度与地貌逻辑重构流域比例（消除微缩比例失调），丰富湖后冰川 U 形谷的辫状冲积扇、悬谷阶梯瀑布、侧碛垄与海拔植被垂直带谱。",
       "deliverables": [
         "真实地理比例的大世界流域总览图（区分 2km 核心可玩区 / 中景冰川阶梯谷 / 12km 永冻雪峰与远景小岛）",
@@ -128,15 +128,15 @@
       "qaGates": [
         {
           "item": "观测站/小桥、湖泊、密林、峡谷与永冻雪峰符合真实北欧峡湾地理比例与空气透视纵深",
-          "passed": false
+          "passed": true
         },
         {
           "item": "湖泊后方冰川谷具备丰富次级地貌（冲积扇/悬谷瀑布/侧碛垄/垂直植被带），消除单调感",
-          "passed": false
+          "passed": true
         },
         {
           "item": "v2 同机位四态气象逻辑与 v3 真实比例总览图在风格、架构与清单溯源上完全统一",
-          "passed": false
+          "passed": true
         }
       ],
       "taskFile": "ProjectManagement/tasks/TASK-001.md",
